@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>തലേ കള്ളൻ</title>
+<meta name="claude:search" content="തലേ കള്ളൻ, a Kerala thief-and-police chit game played online. One captain creates a room and shares it on WhatsApp, friends join on their own phones, get secret Malayalam role chits, and the Police picks the Thief. Round scores, final podium, Most Thief and Best Police awards. Dark green with turmeric accents.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c2a21">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&family=Noto+Sans+Malayalam:wght@500;800&display=swap">
+<style>
+:root{--bg:#0c2a21;--ink:#f1f6ef;--mut:#92b8a6;--gold:#ffc233;--coral:#ff6b4a;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;color:var(--ink);font:400 16px/1.45 Figtree,'Noto Sans Malayalam',system-ui,sans-serif;background:var(--bg)}
+body{background:radial-gradient(500px 380px at 90% -5%,rgba(255,194,51,.22),transparent 70%),radial-gradient(520px 420px at -10% 105%,rgba(255,107,74,.16),transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3,.brand b,.r{font-family:'Bricolage Grotesque','Noto Sans Malayalam',sans-serif;font-weight:800;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:2.7rem}h2{font-size:1.9rem}h3{font-size:1.1rem}
+p{margin:0;color:var(--mut)}
+#app{max-width:440px;margin:0 auto;padding:18px 18px 8px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+button,a.btn{font:600 1rem Figtree,sans-serif;border:0;border-radius:18px;padding:16px 20px;cursor:pointer;background:var(--gold);color:#2b1d00;transition:transform .12s}
+button:active:not(:disabled){transform:scale(.97)}
+button.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.35;cursor:not-allowed}
+a.btn{display:block;text-align:center;text-decoration:none;background:#25d366;color:#05260f;flex:1}
+button:focus-visible,input:focus-visible,a:focus-visible,.flip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input{font:inherit;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:13px 14px;width:100%;min-width:0}
+.row{display:flex;gap:10px;align-items:center}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar{position:sticky;bottom:0;margin-top:auto;padding:14px 0 6px;display:flex;gap:10px;background:linear-gradient(transparent,var(--bg) 45%)}
+.bar button{flex:1}
+.foot{display:flex;justify-content:center;gap:18px}
+.lnk{background:none;color:var(--mut);padding:6px;font-size:.85rem;text-decoration:underline;border-radius:8px}
+.brand{display:flex;justify-content:space-between;align-items:center}.brand b{font-size:1.35rem}
+.pill{background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.85rem;color:var(--mut);letter-spacing:.08em}
+.rl{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:.9rem}
+.prog{height:6px;border-radius:9px;background:var(--glass);overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+.av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font:800 1.1rem 'Bricolage Grotesque','Noto Sans Malayalam';color:#1d1500;flex:none}
+.av.big{width:84px;height:84px;font-size:2.4rem}
+.stepper{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.stepper button{width:52px;height:52px;padding:0;border-radius:50%;font-size:1.5rem}
+.stepper b{font:800 2.4rem 'Bricolage Grotesque'}
+.pile{display:flex;justify-content:center;margin:26px 0 12px}
+.pile i{width:54px;height:66px;margin:0 -8px;background:linear-gradient(135deg,#ffd35c,#f0a500);border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.35);clip-path:polygon(0 8%,14% 0,100% 5%,95% 100%,7% 95%)}
+.pile i:nth-child(odd){transform:rotate(-9deg)}.pile i:nth-child(even){transform:rotate(8deg) translateY(8px)}
+.shake .pile i{animation:sh .16s infinite alternate}.shake .pile i:nth-child(even){animation-delay:.08s}
+@keyframes sh{from{transform:translateY(-14px) rotate(-18deg)}to{transform:translateY(8px) rotate(16deg)}}
+.flip{perspective:900px;height:290px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .35s}
+.flip.open>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.front{background:linear-gradient(135deg,#ffd35c,#f0a500);color:#2b1d00;font:800 1.5rem 'Bricolage Grotesque';box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.front small{font:400 .95rem Figtree;opacity:.75}
+.back{transform:rotateY(180deg);background:var(--glass);border:1.5px solid var(--gold);backdrop-filter:blur(10px)}
+.back .e{font-size:4rem}.back .r{font-size:2.6rem}.back .s{color:var(--gold);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--glass);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;padding:18px 8px}
+.pick.on{border-color:var(--gold);background:rgba(255,194,51,.16);box-shadow:0 0 0 2px var(--gold)}
+.hero{text-align:center;padding:24px 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero h1{font-size:2.8rem}
+.win{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.li .n{flex:1;min-width:0}.li small{display:block;color:var(--gold)}.li b{font:800 1.2rem 'Bricolage Grotesque'}
+.podium{display:flex;align-items:flex-end;gap:8px}
+.podium div{flex:1;text-align:center;border-radius:20px 20px 8px 8px;padding:14px 4px;background:var(--glass);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.9rem}
+.podium .p1{background:linear-gradient(var(--gold),#d69500);color:#2b1d00;padding-top:30px;border:0}
+.podium b{font:800 1.3rem 'Bricolage Grotesque'}
+.award h3{color:var(--gold);margin-bottom:4px}
+.err{color:var(--coral)}
+.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.shake .pile i,.win,.cf{animation:none}.flip>div{transition:none}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+/* 1. Paste your Firebase Realtime Database URL between the quotes (see README). */
+var DB="https://thale-kallan-default-rtdb.asia-southeast1.firebasedatabase.app/".replace(/\/$/,""),OK=/^https:\/\//.test(DB);
+
+var TITLE="തലേ കള്ളൻ",COLORS=["#ffc233","#ff6b4a","#6ee7b7","#7cc4ff","#c9a7ff","#ff8fc8","#b5e04a","#ffa96b"];
+var ML={King:"രാജാവ്",Queen:"രാജ്ഞി",Minister:"മന്ത്രി",Soldier:"ഭടൻ",Police:"പോലീസ്",Thief:"കള്ളൻ"};
+var INFO={King:["👑",1000],Queen:["👸",800],Minister:["📜",600],Soldier:["🛡️",500],Police:["🚓",100],Thief:["🕵️",0]};
+var me=null,R=null,ui="home",jc="",err="",form={name:"",target:6,rounds:5},sel=null,lastKey="",lastJson="",lastShake=0,seenL=false,busy=false;
+try{me=JSON.parse(localStorage.getItem("tk-me"))}catch(e){}
+var qs=new URLSearchParams(location.search).get("room");
+if(!me&&qs){jc=qs.toUpperCase();ui="join"}
+var app=document.getElementById("app");
+function $(i){return document.getElementById(i)}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function rnd(n){var a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n,x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rid(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),function(b){return b.toString(16).padStart(2,"0")}).join("")}
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function q(path,method,body){return fetch(DB+"/rooms/"+path+".json",{method:method||"GET",body:body===undefined?undefined:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function ord(){return Object.keys(R.players).sort(function(a,b){return R.players[a].t-R.players[b].t})}
+function nm(p){return (R.players[p]||{}).name||"?"}
+function n2(p){return esc(nm(p))}
+function av(p,big){var i=ord().indexOf(p);return '<span class="av'+(big?" big":"")+'" style="background:'+COLORS[Math.max(i,0)%8]+'">'+esc(nm(p).charAt(0).toUpperCase())+'</span>'}
+function totals(){var t={};ord().forEach(function(p){t[p]=0});Object.values(R.hist||{}).forEach(function(h){ord().forEach(function(p){t[p]+=h.pts[p]||0})});return t}
+function top(){return '<div class="brand"><b>'+TITLE+'</b>'+(me?'<span class="pill">'+esc(me.code)+'</span>':'')+'</div>'}
+function foot(){return '<div class="foot"><button class="lnk" id="lv">Leave room</button>'+(R&&me.pid==R.host&&R.status=="play"?'<button class="lnk" id="en">End game</button>':'')+'</div>'}
+function el(h){app.innerHTML=h;window.scrollTo(0,0);var l=$("lv");if(l)l.onclick=function(){leave()};var e=$("en");if(e)e.onclick=function(){if(e.dataset.s)q(me.code,"PATCH",{status:"final"});else{e.dataset.s=1;e.textContent="Tap again to end the game"}}}
+function stepper(id,v){return '<div class="stepper"><button id="'+id+'m" aria-label="Decrease">−</button><b>'+v+'</b><button id="'+id+'p" aria-label="Increase">+</button></div>'}
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(var i=0;i<46;i++){var d=document.createElement("i");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=COLORS[i%8];d.style.animationDuration=(1.6+Math.random()*1.6)+"s";d.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(d);setTimeout(function(x){x.remove()},3800,d)}}
+function errP(){return err?'<p class="err">'+esc(err)+'</p>':''}
+
+function render(){
+ if(!OK)return el('<div class="hero"><h1>'+TITLE+'</h1></div><div class="glass"><h3>One-time setup</h3><p style="margin-top:6px">Add your Firebase Realtime Database URL at the top of index.html (see README), then redeploy.</p></div>');
+ if(!me)return ui=="create"?createV():ui=="join"?joinV():homeV();
+ if(!R)return el('<div class="hero"><h1>'+TITLE+'</h1><p>Connecting…</p></div>');
+ if(R.status=="lobby"){lastKey="";return lobbyV()}
+ if(R.status=="final")return finalV();
+ game();
+}
+
+function homeV(){
+ el('<div class="hero"><h1>'+TITLE+'</h1><p>Thief and Police with your friends, every player on their own phone.</p></div><button id="cr">Create a room</button>'+
+ '<div class="glass"><h3 style="margin-bottom:10px">Have a room code?</h3><div class="row"><input id="cd" placeholder="Room code" maxlength="5" autocapitalize="characters" style="text-transform:uppercase"><button id="jn" class="ghost">Join</button></div>'+errP()+'</div>');
+ $("cr").onclick=function(){ui="create";err="";render()};
+ $("jn").onclick=function(){var c=$("cd").value.trim().toUpperCase();if(c.length<4){err="Enter the 5-letter room code.";return render()}jc=c;ui="join";err="";render()};
+}
+function createV(){
+ el(top()+'<div><h2>Create a room</h2><p style="margin-top:6px">You’ll be the captain. Share the room with friends on WhatsApp.</p></div>'+
+ '<div class="glass"><h3>Your name</h3><input id="nm" style="margin-top:8px" value="'+esc(form.name)+'" maxlength="14" placeholder="Captain’s name"></div>'+
+ '<div class="glass"><h3>Number of players</h3>'+stepper("pl",form.target)+'</div>'+
+ '<div class="glass"><h3>Rounds</h3><p>One round = one draw of chits, with one dealer, one Police and one Thief.</p>'+stepper("rd",form.rounds)+'</div>'+errP()+
+ '<div class="bar"><button class="ghost" id="bk">Back</button><button id="go">Create room</button></div>');
+ $("nm").oninput=function(){form.name=this.value};
+ $("plm").onclick=function(){form.target=Math.max(6,form.target-1);render()};$("plp").onclick=function(){form.target=Math.min(14,form.target+1);render()};
+ $("rdm").onclick=function(){form.rounds=Math.max(1,form.rounds-1);render()};$("rdp").onclick=function(){form.rounds=Math.min(30,form.rounds+1);render()};
+ $("bk").onclick=function(){ui="home";err="";render()};
+ $("go").onclick=createRoom;
+}
+function joinV(){
+ el(top()+'<div><h2>Join the game</h2><p style="margin-top:6px">Room '+esc(jc)+'. Enter your name so your friends know who you are.</p></div><div class="glass"><input id="nm" value="'+esc(form.name)+'" maxlength="14" placeholder="Your name"></div>'+errP()+
+ '<div class="bar"><button class="ghost" id="bk">Back</button><button id="go">Join room</button></div>');
+ $("nm").oninput=function(){form.name=this.value};
+ $("bk").onclick=function(){ui="home";err="";history.replaceState(null,"",location.pathname);render()};
+ $("go").onclick=joinRoom;
+}
+async function createRoom(){
+ var name=form.name.trim();if(!name){err="Enter your name.";return render()}
+ var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code="",pid=rid();for(var i=0;i<5;i++)code+=A[rnd(A.length)];
+ try{var pl={};pl[pid]={name:name,t:Date.now()};
+  await q(code,"PUT",{host:pid,target:form.target,rounds:form.rounds,status:"lobby",players:pl});
+  setMe(code,pid,name)}catch(e){err="Couldn’t reach the server. Check the Firebase URL.";render()}
+}
+async function joinRoom(){
+ var name=form.name.trim();if(!name){err="Enter your name.";return render()}
+ try{var d=await q(jc);
+  if(!d){err="Room not found. Check the code.";return render()}
+  if(d.status!="lobby"){err="That game has already started.";return render()}
+  if(Object.keys(d.players||{}).length>=d.target){err="That room is full.";return render()}
+  var pid=rid();await q(jc+"/players/"+pid,"PUT",{name:name,t:Date.now()});setMe(jc,pid,name)}
+ catch(e){err="Couldn’t reach the server. Check your connection.";render()}
+}
+function setMe(code,pid,name){me={code:code,pid:pid,name:name};localStorage.setItem("tk-me",JSON.stringify(me));err="";lastJson="";history.replaceState(null,"",location.pathname+"?room="+code);tick()}
+async function leave(msg){
+ try{if(R&&R.status=="lobby"){if(me.pid==R.host)await q(me.code,"DELETE");else await q(me.code+"/players/"+me.pid,"DELETE")}}catch(e){}
+ localStorage.removeItem("tk-me");me=null;R=null;lastJson="";lastKey="";ui="home";err=msg||"";history.replaceState(null,"",location.pathname);render();
+}
+
+function lobbyV(){
+ var o=ord(),host=me.pid==R.host,n=o.length,link=location.origin+location.pathname+"?room="+me.code;
+ var wa="https://wa.me/?text="+encodeURIComponent("Join my game of "+TITLE+"! Room "+me.code+": "+link);
+ el(top()+'<div><h2>'+(host?"Invite your friends":"Waiting for players")+'</h2><p style="margin-top:6px">'+n+' of '+R.target+' joined · '+R.rounds+' rounds</p></div>'+
+ (host?'<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+wa+'">Share on WhatsApp</a><button class="ghost" id="cp">Copy link</button></div>':'')+
+ '<div class="glass">'+o.map(function(p){return '<div class="li">'+av(p)+'<span class="n">'+n2(p)+(p==R.host?'<small>Captain</small>':'')+'</span></div>'}).join("")+'</div>'+
+ '<p>One round = one draw of chits. Each round has a dealer, a Police and a Thief, and the King deals the next round.</p>'+
+ '<div class="bar"><button class="ghost" id="lv">Leave</button>'+(host?'<button id="rdy" '+(n<R.target?"disabled":"")+'>Ready to play</button>':'<button disabled>Waiting for the captain</button>')+'</div>');
+ if(host){$("cp").onclick=function(){try{navigator.clipboard.writeText(link);this.textContent="Copied"}catch(e){}};
+  $("rdy").onclick=async function(){this.disabled=true;try{await q(me.code,"PATCH",{hist:null,r:null});await newRound(1,ord()[rnd(ord().length)])}catch(e){this.disabled=false}}}
+}
+
+async function newRound(n,dealer){
+ var o=ord(),base=["King","Queen","Minister","Police","Thief"];while(base.length<o.length)base.push("Soldier");
+ var last=R.r&&R.r.roles?o.map(function(p){return R.r.roles[p]}).join():"",roles={},a;
+ do{a=shuffle(base.slice())}while(a.join()==last);
+ o.forEach(function(p,i){roles[p]=a[i]});
+ await q(me.code,"PATCH",{status:"play",r:{n:n,dealer:dealer,phase:"deal",roles:roles,police:o[a.indexOf("Police")],thief:o[a.indexOf("Thief")],shake:0}});
+}
+function rhead(){
+ var r=R.r,done=Object.keys(R.hist||{}).length,left=R.rounds-r.n;
+ return top()+'<div class="prog"><i style="width:'+Math.round(done/R.rounds*100)+'%"></i></div><div class="rl"><span>Round '+r.n+' of '+R.rounds+' · '+(left?left+" to go":"final round")+'</span><span>Dealer: '+n2(r.dealer)+'</span></div>';
+}
+function runShake(){var p=$("pile");if(!p)return;p.className="shake";var a=[];for(var i=0;i<16;i++)a.push(55,35);buzz(a);setTimeout(function(){p.className="";var d=$("drop");if(d)d.disabled=false},1400)}
+function upd(){
+ var r=R&&R.r;if(!r)return;
+ if(r.phase=="deal"&&r.shake&&r.shake!=lastShake){lastShake=r.shake;runShake()}
+ if(r.phase=="cards"){var s=r.seen||{},c=ord().filter(function(p){return s[p]}).length,e=$("st");if(e)e.textContent=c+" of "+ord().length+" have seen their chit"}
+}
+function game(){
+ var r=R.r;if(!r)return;var p=r.phase,key=r.n+p;
+ if(key==lastKey)return upd();
+ lastKey=key;sel=null;seenL=false;lastShake=0;
+ var h=rhead(),isP=me.pid==r.police,role=r.roles[me.pid],f=INFO[role];
+ if(p=="deal"){
+  var d=r.dealer,isD=me.pid==d;
+  el(h+'<div class="hero">'+av(d,1)+'<h2>'+(isD?"You deal this round":n2(d)+" is dealing")+'</h2><p>'+(isD?"Shake the chits well, then drop them.":"Hang tight while the chits are shaken.")+'</p></div><div id="pile"><div class="pile"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'+
+  (isD?'<div class="bar"><button class="ghost" id="shk">Shake</button><button id="drop" disabled>Drop</button></div>':'<div class="bar"><button disabled>Waiting for '+n2(d)+'</button></div>')+foot());
+  if(isD){$("shk").onclick=function(){if($("pile").className)return;lastShake=Date.now();q(me.code+"/r","PATCH",{shake:lastShake});runShake()};
+   $("drop").onclick=function(){buzz(160);this.disabled=true;q(me.code+"/r","PATCH",{phase:"cards"})}}
+  upd();
+ }
+ else if(p=="cards"){
+  el(h+'<div><h2>Your chit</h2><p style="margin-top:6px">Press and hold the paper to read it. Let go to hide it.</p></div>'+
+  '<div class="flip" id="cd" tabindex="0" role="button" aria-label="Hold to reveal your chit"><div><div class="face front">Hold to open<small>Keep it secret</small></div><div class="face back"><span class="e">'+f[0]+'</span><span class="r">'+ML[role]+'</span><span class="s">'+f[1]+' points</span></div></div></div>'+
+  '<p id="st" style="text-align:center"></p><div class="bar"><button id="ok">I’ve seen my chit</button></div>'+foot());
+  var cd=$("cd");
+  function show(e){if(e)e.preventDefault();cd.classList.add("open");buzz(25)}function hide(){cd.classList.remove("open")}
+  cd.onpointerdown=show;cd.onpointerup=hide;cd.onpointerleave=hide;cd.onpointercancel=hide;cd.oncontextmenu=function(e){e.preventDefault()};
+  cd.onkeydown=function(e){if(e.key==" "||e.key=="Enter"){e.preventDefault();cd.classList.toggle("open")}};
+  $("ok").onclick=function(){hide();seenL=true;this.disabled=true;this.textContent="Waiting for others…";q(me.code+"/r/seen/"+me.pid,"PUT",true)};
+  upd();
+ }
+ else if(p=="police"){
+  buzz([120,60,120]);
+  el(h+'<div class="hero win">'+av(r.police,1)+'<p>The Police is</p><h1>'+n2(r.police)+'</h1><p>'+(isP?"That’s you. Get ready to study the faces.":"Keep your poker face.")+'</p></div>'+foot());
+ }
+ else if(p=="guess"){
+  if(isP){
+   el(h+'<div><h2>Find the Thief</h2><p style="margin-top:6px">Study the faces. You get one guess.</p></div><div class="grid">'+
+   ord().filter(function(x){return x!=me.pid}).map(function(x){return '<button class="pick" data-g="'+x+'">'+av(x)+n2(x)+'</button>'}).join("")+'</div><div class="bar"><button id="lock" disabled>Reveal result</button></div>'+foot());
+   app.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){sel=b.dataset.g;buzz(20);app.querySelectorAll("[data-g]").forEach(function(x){x.classList.toggle("on",x===b)});$("lock").disabled=false}});
+   $("lock").onclick=reveal;
+  }else el(h+'<div class="hero">'+av(r.police,1)+'<h2>'+n2(r.police)+' is choosing</h2><p>The Police is studying everyone’s faces. Don’t give anything away.</p></div>'+foot());
+ }
+ else resultV(h);
+}
+async function reveal(){
+ var r=R.r,caught=sel==r.thief,pts={};ord().forEach(function(p){pts[p]=INFO[r.roles[p]][1]});
+ if(!caught){pts[r.police]=0;pts[r.thief]=100}
+ $("lock").disabled=true;
+ try{await q(me.code+"/hist/r"+r.n,"PUT",{roles:r.roles,police:r.police,thief:r.thief,guess:sel,caught:caught,pts:pts});await q(me.code+"/r","PATCH",{phase:"result",guess:sel,caught:caught})}catch(e){$("lock").disabled=false}
+}
+function resultV(h){
+ var r=R.r,hh=R.hist&&R.hist["r"+r.n];if(!hh)return el(h+'<div class="hero"><p>Revealing…</p></div>'+foot());
+ var t=totals(),isT=me.pid==r.thief,isP=me.pid==r.police,last=r.n>=R.rounds,host=me.pid==R.host,c=hh.caught,title,msg;
+ if(isT){title=c?"You were caught":"You escaped!";msg=c?n2(r.police)+" spotted you. Better luck next round.":n2(r.police)+" accused "+n2(hh.guess)+". What a poker face."}
+ else if(isP){title=c?"You caught the Thief!":"Wrong guess";msg=c?n2(r.thief)+" was the Thief. Well played.":"The Thief was "+n2(r.thief)+". You and the Thief swap scores this round."}
+ else{title=c?"Thief caught!":"Thief got away!";msg=c?n2(r.police)+" caught "+n2(r.thief)+".":n2(r.police)+" accused "+n2(hh.guess)+", but the Thief was "+n2(r.thief)+"."}
+ el(h+'<div class="hero win">'+av(r.thief,1)+'<h1>'+title+'</h1><p>'+msg+'</p></div><div class="glass">'+
+ ord().map(function(p){return '<div class="li">'+av(p)+'<span class="n">'+n2(p)+'<small>'+INFO[hh.roles[p]][0]+' '+ML[hh.roles[p]]+' · +'+hh.pts[p]+'</small></span><b>'+t[p]+'</b></div>'}).join("")+'</div>'+
+ '<div class="bar">'+(host?'<button id="nx">'+(last?"See final results":"Next round")+'</button>':'<button disabled>Waiting for the captain</button>')+'</div>'+foot());
+ if(c){confetti();buzz([80,40,80,40,200])}else buzz(500);
+ if(host)$("nx").onclick=function(){this.disabled=true;if(last)q(me.code,"PATCH",{status:"final"});else newRound(r.n+1,Object.keys(r.roles).filter(function(p){return r.roles[p]=="King"})[0])};
+}
+function finalV(){
+ var first=lastKey!="final";lastKey="final";
+ var t=totals(),o=ord().sort(function(a,b){return t[b]-t[a]}),H=Object.values(R.hist||{}),tc={},pc={},pr={},es={},host=me.pid==R.host;
+ ord().forEach(function(p){tc[p]=pc[p]=pr[p]=es[p]=0});
+ H.forEach(function(h){tc[h.thief]++;pr[h.police]++;if(h.caught)pc[h.police]++;else es[h.thief]++});
+ function topOf(m,f){var mx=Math.max.apply(null,Object.values(m));if(mx<=0)return "Nobody this time";return ord().filter(function(p){return m[p]==mx}).map(n2).join(", ")+" · "+f(mx)}
+ var pod=[1,0,2].map(function(k){var p=o[k];return p===undefined?"":'<div class="p'+(k+1)+'">'+av(p)+'<span>#'+(k+1)+' '+n2(p)+'</span><b>'+t[p]+'</b></div>'}).join("");
+ el(top()+'<div><h2>Final results</h2><p style="margin-top:6px">After '+H.length+' of '+R.rounds+' rounds.</p></div><div class="podium">'+pod+'</div><div class="glass">'+
+ o.map(function(p,k){return '<div class="li">'+av(p)+'<span class="n">'+(k+1)+'. '+n2(p)+'</span><b>'+t[p]+'</b></div>'}).join("")+'</div>'+
+ '<div class="glass award"><h3>Most times Thief (കള്ളൻ)</h3>'+topOf(tc,function(m){return m+"×"})+'</div>'+
+ '<div class="glass award"><h3>Best Police (പോലീസ്)</h3>'+topOf(pc,function(m){return m+" correct"})+(H.length?'<p style="margin-top:6px">'+ord().filter(function(p){return pr[p]}).map(function(p){return n2(p)+" "+pc[p]+"/"+pr[p]}).join(" · ")+'</p>':'')+'</div>'+
+ '<div class="glass award"><h3>Best poker face</h3>'+topOf(es,function(m){return "escaped "+m+"×"})+'</div>'+
+ '<div class="bar">'+(host?'<button id="again">Play again</button>':'<button disabled>Waiting for the captain</button>')+'</div><div class="foot"><button class="lnk" id="lv">Leave room</button></div>');
+ if(first){confetti();buzz([100,50,100,50,300])}
+ if(host)$("again").onclick=function(){this.disabled=true;q(me.code,"PATCH",{status:"lobby",hist:null,r:null})};
+}
+
+/* Host-only: moves the game along when everyone is ready. */
+async function hostLogic(){
+ if(!R||R.status!="play"||!R.r||me.pid!=R.host||busy)return;
+ var r=R.r;busy=true;
+ try{
+  if(r.phase=="cards"){var s=r.seen||{};if(ord().every(function(p){return s[p]}))await q(me.code+"/r","PATCH",{phase:"police",ts:Date.now()})}
+  else if(r.phase=="police"&&Date.now()-r.ts>4500)await q(me.code+"/r","PATCH",{phase:"guess"});
+ }catch(e){}
+ busy=false;
+}
+async function tick(){
+ if(!me||!OK)return;
+ try{
+  var d=await q(me.code);if(!me)return;
+  if(d===null){R=null;return leave("That room was closed.")}
+  if(!d.players||!d.players[me.pid]){R=null;return leave("You’re no longer in that room.")}
+  var j=JSON.stringify(d);if(j!==lastJson){lastJson=j;R=d;render()}
+  hostLogic();
+ }catch(e){}
+}
+render();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
