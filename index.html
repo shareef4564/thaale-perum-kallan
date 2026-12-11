@@ -75,7 +75,7 @@ input{font:inherit;color:var(--ink);background:var(--glass);border:1px solid var
 <main id="app" aria-live="polite"></main>
 <script>
 /* 1. Paste your Firebase Realtime Database URL between the quotes (see README). */
-var DB="https://thale-kallan-default-rtdb.asia-southeast1.firebasedatabase.app/".replace(/\/$/,""),OK=/^https:\/\//.test(DB);
+var DB="https://thale-kallan-default-rtdb.asia-southeast1.firebasedatabase.app".replace(/\/$/,""),OK=/^https:\/\//.test(DB);
 
 var TITLE="തലേ കള്ളൻ",COLORS=["#ffc233","#ff6b4a","#6ee7b7","#7cc4ff","#c9a7ff","#ff8fc8","#b5e04a","#ffa96b"];
 var ML={King:"രാജാവ്",Queen:"രാജ്ഞി",Minister:"മന്ത്രി",Soldier:"ഭടൻ",Police:"പോലീസ്",Thief:"കള്ളൻ"};
@@ -97,7 +97,7 @@ function nm(p){return (R.players[p]||{}).name||"?"}
 function n2(p){return esc(nm(p))}
 function av(p,big){var i=ord().indexOf(p);return '<span class="av'+(big?" big":"")+'" style="background:'+COLORS[Math.max(i,0)%8]+'">'+esc(nm(p).charAt(0).toUpperCase())+'</span>'}
 function totals(){var t={};ord().forEach(function(p){t[p]=0});Object.values(R.hist||{}).forEach(function(h){ord().forEach(function(p){t[p]+=h.pts[p]||0})});return t}
-function top(){return '<div class="brand"><b>'+TITLE+'</b>'+(me?'<span class="pill">'+esc(me.code)+'</span>':'')+'</div>'}
+function brandBar(){return '<div class="brand"><b>'+TITLE+'</b>'+(me?'<span class="pill">'+esc(me.code)+'</span>':'')+'</div>'}
 function foot(){return '<div class="foot"><button class="lnk" id="lv">Leave room</button>'+(R&&me.pid==R.host&&R.status=="play"?'<button class="lnk" id="en">End game</button>':'')+'</div>'}
 function el(h){app.innerHTML=h;window.scrollTo(0,0);var l=$("lv");if(l)l.onclick=function(){leave()};var e=$("en");if(e)e.onclick=function(){if(e.dataset.s)q(me.code,"PATCH",{status:"final"});else{e.dataset.s=1;e.textContent="Tap again to end the game"}}}
 function stepper(id,v){return '<div class="stepper"><button id="'+id+'m" aria-label="Decrease">−</button><b>'+v+'</b><button id="'+id+'p" aria-label="Increase">+</button></div>'}
@@ -120,7 +120,7 @@ function homeV(){
  $("jn").onclick=function(){var c=$("cd").value.trim().toUpperCase();if(c.length<4){err="Enter the 5-letter room code.";return render()}jc=c;ui="join";err="";render()};
 }
 function createV(){
- el(top()+'<div><h2>Create a room</h2><p style="margin-top:6px">You’ll be the captain. Share the room with friends on WhatsApp.</p></div>'+
+ el(brandBar()+'<div><h2>Create a room</h2><p style="margin-top:6px">You’ll be the captain. Share the room with friends on WhatsApp.</p></div>'+
  '<div class="glass"><h3>Your name</h3><input id="nm" style="margin-top:8px" value="'+esc(form.name)+'" maxlength="14" placeholder="Captain’s name"></div>'+
  '<div class="glass"><h3>Number of players</h3>'+stepper("pl",form.target)+'</div>'+
  '<div class="glass"><h3>Rounds</h3><p>One round = one draw of chits, with one dealer, one Police and one Thief.</p>'+stepper("rd",form.rounds)+'</div>'+errP()+
@@ -132,7 +132,7 @@ function createV(){
  $("go").onclick=createRoom;
 }
 function joinV(){
- el(top()+'<div><h2>Join the game</h2><p style="margin-top:6px">Room '+esc(jc)+'. Enter your name so your friends know who you are.</p></div><div class="glass"><input id="nm" value="'+esc(form.name)+'" maxlength="14" placeholder="Your name"></div>'+errP()+
+ el(brandBar()+'<div><h2>Join the game</h2><p style="margin-top:6px">Room '+esc(jc)+'. Enter your name so your friends know who you are.</p></div><div class="glass"><input id="nm" value="'+esc(form.name)+'" maxlength="14" placeholder="Your name"></div>'+errP()+
  '<div class="bar"><button class="ghost" id="bk">Back</button><button id="go">Join room</button></div>');
  $("nm").oninput=function(){form.name=this.value};
  $("bk").onclick=function(){ui="home";err="";history.replaceState(null,"",location.pathname);render()};
@@ -163,7 +163,7 @@ async function leave(msg){
 function lobbyV(){
  var o=ord(),host=me.pid==R.host,n=o.length,link=location.origin+location.pathname+"?room="+me.code;
  var wa="https://wa.me/?text="+encodeURIComponent("Join my game of "+TITLE+"! Room "+me.code+": "+link);
- el(top()+'<div><h2>'+(host?"Invite your friends":"Waiting for players")+'</h2><p style="margin-top:6px">'+n+' of '+R.target+' joined · '+R.rounds+' rounds</p></div>'+
+ el(brandBar()+'<div><h2>'+(host?"Invite your friends":"Waiting for players")+'</h2><p style="margin-top:6px">'+n+' of '+R.target+' joined · '+R.rounds+' rounds</p></div>'+
  (host?'<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+wa+'">Share on WhatsApp</a><button class="ghost" id="cp">Copy link</button></div>':'')+
  '<div class="glass">'+o.map(function(p){return '<div class="li">'+av(p)+'<span class="n">'+n2(p)+(p==R.host?'<small>Captain</small>':'')+'</span></div>'}).join("")+'</div>'+
  '<p>One round = one draw of chits. Each round has a dealer, a Police and a Thief, and the King deals the next round.</p>'+
@@ -181,7 +181,7 @@ async function newRound(n,dealer){
 }
 function rhead(){
  var r=R.r,done=Object.keys(R.hist||{}).length,left=R.rounds-r.n;
- return top()+'<div class="prog"><i style="width:'+Math.round(done/R.rounds*100)+'%"></i></div><div class="rl"><span>Round '+r.n+' of '+R.rounds+' · '+(left?left+" to go":"final round")+'</span><span>Dealer: '+n2(r.dealer)+'</span></div>';
+ return brandBar()+'<div class="prog"><i style="width:'+Math.round(done/R.rounds*100)+'%"></i></div><div class="rl"><span>Round '+r.n+' of '+R.rounds+' · '+(left?left+" to go":"final round")+'</span><span>Dealer: '+n2(r.dealer)+'</span></div>';
 }
 function runShake(){var p=$("pile");if(!p)return;p.className="shake";var a=[];for(var i=0;i<16;i++)a.push(55,35);buzz(a);setTimeout(function(){p.className="";var d=$("drop");if(d)d.disabled=false},1400)}
 function upd(){
@@ -252,7 +252,7 @@ function finalV(){
  H.forEach(function(h){tc[h.thief]++;pr[h.police]++;if(h.caught)pc[h.police]++;else es[h.thief]++});
  function topOf(m,f){var mx=Math.max.apply(null,Object.values(m));if(mx<=0)return "Nobody this time";return ord().filter(function(p){return m[p]==mx}).map(n2).join(", ")+" · "+f(mx)}
  var pod=[1,0,2].map(function(k){var p=o[k];return p===undefined?"":'<div class="p'+(k+1)+'">'+av(p)+'<span>#'+(k+1)+' '+n2(p)+'</span><b>'+t[p]+'</b></div>'}).join("");
- el(top()+'<div><h2>Final results</h2><p style="margin-top:6px">After '+H.length+' of '+R.rounds+' rounds.</p></div><div class="podium">'+pod+'</div><div class="glass">'+
+ el(brandBar()+'<div><h2>Final results</h2><p style="margin-top:6px">After '+H.length+' of '+R.rounds+' rounds.</p></div><div class="podium">'+pod+'</div><div class="glass">'+
  o.map(function(p,k){return '<div class="li">'+av(p)+'<span class="n">'+(k+1)+'. '+n2(p)+'</span><b>'+t[p]+'</b></div>'}).join("")+'</div>'+
  '<div class="glass award"><h3>Most times Thief (കള്ളൻ)</h3>'+topOf(tc,function(m){return m+"×"})+'</div>'+
  '<div class="glass award"><h3>Best Police (പോലീസ്)</h3>'+topOf(pc,function(m){return m+" correct"})+(H.length?'<p style="margin-top:6px">'+ord().filter(function(p){return pr[p]}).map(function(p){return n2(p)+" "+pc[p]+"/"+pr[p]}).join(" · ")+'</p>':'')+'</div>'+
